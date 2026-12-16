@@ -8,7 +8,8 @@ figure {
    width: 150px;
    top: 150px;
    left: 200px;
-
+   position: absolute;
+   z-index: 1;
 }
 
 figcaption {
@@ -17,5 +18,12 @@ figcaption {
    padding: 5px;
    top: 90px;
    left: 140px;
-
+   position: absolute;
+   z-index: 1;
 }
+/* Các mốc thử nghiệm trong Exercise 7.4 (tham khảo / ghi chú):
+   - Bước 2: chưa set z-index -> figcaption (1.25em, nền vàng, top: 90px, left: 140px) đè lên ảnh & đoạn văn bản.
+   - Bước 3: figure { z-index: 5; } và figcaption { z-index: 1; } -> figcaption vẫn nằm trên do nằm lồng bên trong figure.
+   - Bước 4: figure { z-index: 1; } và figcaption { z-index: -1; } -> figcaption nằm dưới ảnh trong cùng ngữ cảnh xếp chồng của figure.
+   - Bước 5: cả figure và figcaption đều z-index: 1 (hoặc hạ z-index của figure xuống < 0 sẽ kéo cả khối xuống dưới văn bản).
+*/
