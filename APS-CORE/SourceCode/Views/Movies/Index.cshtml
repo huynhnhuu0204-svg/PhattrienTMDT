@@ -1,0 +1,36 @@
+@model IEnumerable<_88241020367_HuynhThiHuynhNhu.Models.Movie>
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h2>88241020367 - Huynh Thi Huynh Nhu </h2>
+
+<div class="container">
+    <div class="row grid-demo">
+       @foreach (var item in Model)
+{
+    <div class="col-md-4 mb-4">
+        <div class="card h-100 p-3 d-flex flex-column">
+            <img src="@item.PicturePath"
+                 style="width: 200px; height: 280px; object-fit: cover;"
+                 class="mb-3" />
+
+            <p class="mb-1">@Html.DisplayNameFor(model => model.Title):
+                @Html.DisplayFor(modelItem => item.Title)</p>
+            <p class="mb-1">@Html.DisplayNameFor(model => model.Rated):
+                @Html.DisplayFor(modelItem => item.Rated)</p>
+            <p class="mb-1">@Html.DisplayNameFor(model => model.Price):
+                @Html.DisplayFor(modelItem => item.Price)</p>
+            <p class="mb-1">@Html.DisplayNameFor(model => model.Summary):
+                @Html.DisplayFor(modelItem => item.Summary)</p>
+            <p class="mb-1">@Html.DisplayNameFor(model => model.ReleaseDate):
+                @item.ReleaseDate.ToString("dd/MM/yyyy")</p>
+            <p class="mb-3">@Html.DisplayNameFor(model => model.Genre):
+                @Html.DisplayFor(modelItem => item.GenreObj.Name)</p>
+
+            <div class="mt-auto">
+                <a class="btn btn-primary" asp-action="AddToCart" asp-route-id="@item.ID">Mua</a>
+            </div>
+        </div>
+    </div>
+}
